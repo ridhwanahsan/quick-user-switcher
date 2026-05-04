@@ -1,0 +1,315 @@
+#qus-wrapper, #qus-wrapper * {
+    box-sizing: border-box !important;
+}
+
+#qus-wrapper {
+    position: fixed !important;
+    bottom: 30px !important;
+    z-index: 999999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: normal !important;
+}
+
+#qus-wrapper.qus-pos-left {
+    left: 30px !important;
+    right: auto !important;
+}
+
+#qus-wrapper.qus-pos-right {
+    right: 30px !important;
+    left: auto !important;
+}
+
+#qus-toggle-btn {
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50% !important;
+    background-color: #2271b1 !important;
+    color: #fff !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.3s ease, background-color 0.3s ease !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#qus-toggle-btn:hover {
+    background-color: #135e96 !important;
+    transform: scale(1.1) !important;
+}
+
+#qus-toggle-btn .dashicons {
+    font-size: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#qus-popup {
+    position: absolute !important;
+    bottom: 80px !important;
+    width: 380px !important;
+    max-width: 90vw !important;
+    background: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2) !important;
+    overflow: hidden !important;
+    display: none !important; /* Changed back to none, but we will use a class to show it */
+    flex-direction: column !important;
+    animation: qusSlideUp 0.3s ease !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+#qus-popup.qus-open {
+    display: flex !important;
+}
+
+.qus-pos-left #qus-popup {
+    left: 10px !important;
+}
+
+.qus-pos-right #qus-popup {
+    right: 10px !important;
+}
+
+@keyframes qusSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.qus-header {
+    background: #2271b1 !important;
+    color: #fff !important;
+    padding: 15px 20px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+.qus-header h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+#qus-close-btn {
+    background: none !important;
+    border: none !important;
+    color: #fff !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    position: relative !important;
+}
+
+#qus-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50% !important;
+}
+
+.qus-body {
+    padding: 20px !important;
+    max-height: 500px !important;
+    overflow-y: auto !important;
+    background: #fff !important;
+}
+
+.qus-search-wrapper {
+    display: flex !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+}
+
+#qus-search-input {
+    flex: 1 !important;
+    padding: 10px 15px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    outline: none !important;
+    background: #fff !important;
+    color: #333 !important;
+    height: auto !important;
+}
+
+#qus-role-filter {
+    padding: 8px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    outline: none !important;
+    background: #fff !important;
+    color: #333 !important;
+    height: auto !important;
+}
+
+#qus-user-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.qus-placeholder, .qus-no-results {
+    text-align: center;
+    color: #777;
+    padding: 30px 0;
+    font-style: italic;
+}
+
+.qus-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 0;
+    color: #2271b1;
+}
+
+.qus-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2271b1;
+    border-radius: 50%;
+    animation: qusSpin 1s linear infinite;
+}
+
+@keyframes qusSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.qus-user-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 12px !important;
+    border: 1px solid #f0f0f0 !important;
+    border-radius: 8px !important;
+    transition: background 0.2s !important;
+    background: #fff !important;
+    margin: 0 !important;
+}
+
+.qus-user-item:hover {
+    background: #f9f9f9 !important;
+    border-color: #e0e0e0 !important;
+}
+
+.qus-is-current {
+    border-left: 4px solid #2271b1 !important;
+    background: #f0f7ff !important;
+}
+
+.qus-user-info {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    flex: 1 !important;
+}
+
+.qus-user-name {
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    color: #333 !important;
+    margin-bottom: 2px !important;
+    display: block !important;
+}
+
+.qus-user-email {
+    font-size: 12px !important;
+    color: #666 !important;
+    display: block !important;
+}
+
+.qus-user-role {
+    font-size: 10px !important;
+    color: #999 !important;
+    text-transform: uppercase !important;
+    margin-top: 4px !important;
+    display: block !important;
+}
+
+.qus-user-actions {
+    display: flex !important;
+    gap: 8px !important;
+    margin-left: 10px !important;
+}
+
+.qus-action-btn {
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    border: 1px solid #ddd !important;
+    background: #fff !important;
+    color: #555 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+    padding: 0 !important;
+}
+
+.qus-action-btn:hover {
+    border-color: #2271b1 !important;
+    color: #2271b1 !important;
+    background: #fff !important;
+}
+
+.qus-action-btn.qus-switch:hover {
+    background-color: #2271b1 !important;
+    color: #fff !important;
+}
+
+.qus-action-btn .dashicons {
+    font-size: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Custom Scrollbar */
+.qus-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.qus-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.qus-body::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.qus-body::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}

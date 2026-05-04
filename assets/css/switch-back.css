@@ -1,0 +1,38 @@
+/* Switch Back Notice */
+.qus-switch-back-notice {
+    position: fixed;
+    top: 32px; /* Below admin bar if present */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    background: #fff;
+    border-left: 4px solid #2271b1;
+    padding: 10px 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 300px;
+    border-radius: 4px;
+}
+
+/* If admin bar is not present, move to top */
+body.no-admin-bar .qus-switch-back-notice {
+    top: 10px;
+}
+
+.qus-switch-back-notice strong {
+    color: #2271b1;
+}
+
+.qus-switch-back-notice .button {
+    margin-left: 15px;
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+}
